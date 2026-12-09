@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adote um Amigo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- TODO 1: cabeçalho e menu -->
+  <header>
+    <h1>Adote um Amigo</h1>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#caes">Cães</a></li>
+        <li><a href="#adocao">Quero adotar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TODO 2: chamada principal -->
+    <section class="destaque">
+      <h2>Um novo amigo está esperando por você</h2>
+      <p>Escolha uma raça, conheça os cães e peça a adoção em poucos passos.</p>
+    </section>
+
+    <!-- TODO 3 e 4: filtro, status, lista e template -->
+    <section id="caes">
+      <h2>Conheça os cães</h2>
+
+      <div class="filtro">
+        <label for="filtro-raca">Raça</label>
+        <select id="filtro-raca">
+          <option value="">Qualquer raça</option>
+        </select>
+        <button type="button" id="botao-buscar">Buscar cães</button>
+      </div>
+
+      <p id="status" class="mensagem" role="status" aria-live="polite"></p>
+
+      <div id="lista-caes" class="grade"></div>
+
+      <template id="modelo-cartao">
+        <article class="cartao">
+          <img class="cartao-foto" src="" alt="">
+          <h3 class="cartao-nome"></h3>
+          <p class="cartao-raca"></p>
+          <p class="cartao-idade"></p>
+          <p class="cartao-porte"></p>
+          <button type="button" class="botao-adotar">Quero adotar</button>
+        </article>
+      </template>
+    </section>
+
+    <!-- TODO 5: formulário de adoção -->
+    <section id="adocao">
+      <h2>Pedido de adoção</h2>
+
+      <form id="formulario">
+        <div>
+          <label for="cao-escolhido">Cão escolhido</label>
+          <input type="text" id="cao-escolhido" name="cao" readonly
+                 placeholder="Clique em &quot;Quero adotar&quot; em um cartão">
+        </div>
+
+        <div>
+          <label for="nome-adotante">Nome completo</label>
+          <input type="text" id="nome-adotante" name="nome" required autocomplete="name">
+        </div>
+
+        <div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+
+        <div>
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" required
+                 pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}"
+                 title="Digite um telefone com DDD, por exemplo (31) 99999-9999"
+                 placeholder="(31) 99999-9999" autocomplete="tel">
+        </div>
+
+        <fieldset>
+          <legend>Tipo de moradia</legend>
+          <label for="moradia-casa">
+            <input type="radio" id="moradia-casa" name="moradia" value="casa" required> Casa
+          </label>
+          <label for="moradia-apartamento">
+            <input type="radio" id="moradia-apartamento" name="moradia" value="apartamento"> Apartamento
+          </label>
+          <label for="moradia-chacara">
+            <input type="radio" id="moradia-chacara" name="moradia" value="chacara"> Chácara
+          </label>
+        </fieldset>
+
+        <div>
+          <label for="motivo">Por que você quer adotar?</label>
+          <textarea id="motivo" name="motivo" rows="4"></textarea>
+        </div>
+
+        <label for="compromisso" class="linha">
+          <input type="checkbox" id="compromisso" name="compromisso" required>
+          Me comprometo a cuidar bem do meu novo amigo.
+        </label>
+
+        <button type="submit">Enviar pedido</button>
+      </form>
+
+      <p id="confirmacao" class="mensagem" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- TODO 6: rodapé -->
+  <footer>
+    <p>Site fictício, criado para fins de estudo. Nenhum dado é enviado ou armazenado.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
